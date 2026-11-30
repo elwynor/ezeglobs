@@ -118,7 +118,7 @@ extern pagedata userpage[MAXTERMS];                     /* our user's paging dat
 extern teleblocks far blocked[MAXTERMS];               	/* users blocked from sending telegrams to online users */
 extern UCHAR tgmalert[MAXTERMS];			/* 1 = tell user when no longer "Busy" he has a telegram */
 extern struct topicdata topics[MAXCHATCHAN];      	/* array of chat channel topics */
-extern INT globalchatchannel[MAXTERMS];                	/* each user's channel is in globalchatchannel[usrnum] */
+extern USHORT globalchatchannel[MAXTERMS];                	/* each user's channel is in globalchatchannel[usrnum] */
 extern UCHAR chatecho[MAXTERMS];               		/* 1 = echo global chat output to user, 0 = don't */
 extern UCHAR duplex[MAXTERMS];	               		/* 1 = full duplex mode on (echo), 0 = half duplex mode on */
 extern UCHAR notifytelegrams[MAXTERMS];        		/* 1 = notify user of telegrams received, 0 = don't */
@@ -505,18 +505,18 @@ void listusers( UCHAR number )				/* list users on the BBS with Who's Online cho
 							{
 							case 0 :
 								{
-								prfmsg(REGON1, channel[othusn], othuap->userid, (displaypages && !sameas(pagptr->mnuttl, "") && sameas(module[othusp->state]->descrp, menuname)) ? pagptr->mnuttl : module[othusp->state]->descrp, othuap->curcls, othuap->sex, (showages[othusn] == 1) ? itoa(getage(ourdate, othuap->birthd), agestore, 10) : " ?", l2as(othusp->baud), othusp->minut4 >> 2, flagindex < NUMFLAGS ? flagarray[flagindex].flagname : "");
+								prfmsg(REGON1, channel[othusn], othuap->userid, (displaypages && !sameas(pagptr->mnuttl, "") && sameas(module[othusp->state]->descrp, menuname)) ? pagptr->mnuttl : module[othusp->state]->descrp, othuap->curcls, (othuap->sex ? othuap->sex : ' '), (showages[othusn] == 1) ? itoa(getage(ourdate, othuap->birthd), agestore, 10) : " ?", l2as(othusp->baud), othusp->minut4 >> 2, flagindex < NUMFLAGS ? flagarray[flagindex].flagname : "");
 								break;
 								}
 							case 1 :
 								{
 								stripnonalppun( othuap->usrad3, callingfrom );
-								prfmsg(REGON2, channel[othusn], othuap->userid, (displaypages && !sameas(pagptr->mnuttl, "") && sameas(module[othusp->state]->descrp, menuname)) ? pagptr->mnuttl : module[othusp->state]->descrp, othuap->sex, (USHORT) (showages[othusn] == 1) ? itoa(getage(ourdate, othuap->birthd), agestore, 10) : " ?", callingfrom, othusp->minut4 >> 2, flagindex < NUMFLAGS ? flagarray[flagindex].flagname : "");
+								prfmsg(REGON2, channel[othusn], othuap->userid, (displaypages && !sameas(pagptr->mnuttl, "") && sameas(module[othusp->state]->descrp, menuname)) ? pagptr->mnuttl : module[othusp->state]->descrp, (othuap->sex ? othuap->sex : ' '), (USHORT) (showages[othusn] == 1) ? itoa(getage(ourdate, othuap->birthd), agestore, 10) : " ?", callingfrom, othusp->minut4 >> 2, flagindex < NUMFLAGS ? flagarray[flagindex].flagname : "");
 								break;
 								}
 							case 2 :
 								{
-								prfmsg(REGON3, channel[othusn], othuap->userid, (displaypages && !sameas(pagptr->mnuttl, "") && sameas(module[othusp->state]->descrp, menuname)) ? pagptr->mnuttl : module[othusp->state]->descrp, othuap->curcls, padding, othuap->sex, (showages[othusn] == 1) ? itoa(getage(ourdate, othuap->birthd), agestore, 10) : " ?", l2as(othusp->baud), othusp->minut4 >> 2, flagindex < NUMFLAGS ? flagarray[flagindex].flagname : "");
+								prfmsg(REGON3, channel[othusn], othuap->userid, (displaypages && !sameas(pagptr->mnuttl, "") && sameas(module[othusp->state]->descrp, menuname)) ? pagptr->mnuttl : module[othusp->state]->descrp, othuap->curcls, padding, (othuap->sex ? othuap->sex : ' '), (showages[othusn] == 1) ? itoa(getage(ourdate, othuap->birthd), agestore, 10) : " ?", l2as(othusp->baud), othusp->minut4 >> 2, flagindex < NUMFLAGS ? flagarray[flagindex].flagname : "");
 								break;
 								}
 							}
@@ -4101,7 +4101,7 @@ INT global_chat( VOID )					/* global chat channel handler */
 			changedata[usrnum].switchdate=todaysdate;
 			}
 		dochannotice(LEFTCHAN);
-		globalchatchannel[usrnum]=setchannel;
+		globalchatchannel[usrnum]=(USHORT)setchannel;
 		dfaSetBlk(userglobdata);
 		if ( dfaAcqEQ(&curuserdata, usaptr->userid, 0) )
 			{
