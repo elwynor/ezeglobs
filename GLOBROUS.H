@@ -13,9 +13,12 @@
  *          8/1/2024  - 3.41                                                 *
  *          8/4/2024  - 3.42                                                 *
  *          8/5/2024  - 3.43                                                 *
+ *    11/30/2026  - 3.44                                                     *
+ *                  Renamed to EZEGLOBS; blank sex Who's Online fix          *
+ *                  Chat channel fix for channels 128 and up                 *
  *									                                         *
  *       Copyright (C) 1994 by EzSoft. All rights reserved.                  *
- *       Copyright (C) 2004-2024 Elwynor Technologies. All rights reserved.  *
+ *       Copyright (C) 2004-2026 Elwynor Technologies. All rights reserved.  *
  *                                                                           *
  * This program is free software: you can redistribute it and/or modify      *
  * it under the terms of the GNU Affero General Public License as published  *
@@ -30,31 +33,9 @@
  * You should have received a copy of the GNU Affero General Public License  *
  * along with this program. If not, see <https://www.gnu.org/licenses/>.     *
  *                                                                           *
- * Additional Terms for Contributors:                                        *
- * 1. By contributing to this project, you agree to assign all right, title, *
- *    and interest, including all copyrights, in and to your contributions   *
- *    to Rick Hadsall and Elwynor Technologies.                              *
- * 2. You grant Rick Hadsall and Elwynor Technologies a non-exclusive,       *
- *    royalty-free, worldwide license to use, reproduce, prepare derivative  *
- *    works of, publicly display, publicly perform, sublicense, and          *
- *    distribute your contributions                                          *
- * 3. You represent that you have the legal right to make your contributions *
- *    and that the contributions do not infringe any third-party rights.     *
- * 4. Rick Hadsall and Elwynor Technologies are not obligated to incorporate *
- *    any contributions into the project.                                    *
- * 5. This project is licensed under the AGPL v3, and any derivative works   *
- *    must also be licensed under the AGPL v3.                               *
- * 6. If you create an entirely new project (a fork) based on this work, it  *
- *    must also be licensed under the AGPL v3, you assign all right, title,  *
- *    and interest, including all copyrights, in and to your contributions   *
- *    to Rick Hadsall and Elwynor Technologies, and you must include these   *
- *    additional terms in your project's LICENSE file(s).                    *
- *                                                                           *
- * By contributing to this project, you agree to these terms.                *
- *                                                                           *
  *****************************************************************************/
 
-#include "elwglob.h"
+#include "ezeglobs.h"
 
 #ifdef __MSDOS__                        /* arrays over 64K need "huge" in 16-bit   */
 #define GLOBHUGE huge                   /* code, as in EzSoft's original DOS source  */
@@ -211,13 +192,13 @@ struct userdata                                         /* user's globals data *
 	CHAR logon[MESSSIZE];                                /* user's log-on message */ //835
 	CHAR logoff[MESSSIZE];                               /* user's log-off message */ //875
 }; // size 875
-struct topicdata                                        /* chat channel topic data ezegchat.dat / elwglobc.dat */
+struct topicdata                                        /* chat channel topic data ezegchat.dat */
 {
 	USHORT channelnumber;                                /* the channel in question */
 	CHAR chantopic[CHATTOPSIZ];                          /* the topic for the channel */
 }; //size 32
 
-struct telegram                                         /* telegram data structure - ezegram.dat / elwglobg.dat */
+struct telegram                                         /* telegram data structure - ezegram.dat */
 {
 	CHAR to[UIDSIZ];                                     /* telegram is to this user */
 	CHAR from[UIDSIZ];                                   /* telegram is from this user */
@@ -226,13 +207,13 @@ struct telegram                                         /* telegram data structu
 	CHAR telegramtext[INPSIZ];                           /* pointer to message */
 }; // size 320
 
-struct autounsus                                        /* user to automatically unsuspend ezegsus.dat / elwglobs.dat */
+struct autounsus                                        /* user to automatically unsuspend ezegsus.dat */
 {
 	CHAR susid[UIDSIZ];                                  /* user-id */
 	USHORT date;                                         /* date to unsuspend on */
 }; // size 32
 
-struct notkey                                           /* "negative" key data ezegnot.dat / elwglobn.dat */
+struct notkey                                           /* "negative" key data ezegnot.dat */
 {
 	CHAR keyid[UIDSIZ];                                  /* user with key removed from class keys */
 	CHAR keyname[KEYSIZ];                                /* the key to remove */

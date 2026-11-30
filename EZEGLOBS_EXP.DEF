@@ -1,6 +1,6 @@
-; Filename: ELWGLOB_EXP.DEF
-LIBRARY ELWGLOB.DLL
+; Filename: EZEGLOBS_EXP.DEF
+LIBRARY EZEGLOBS.DLL
 ; *** Visual Studio 2022 EXPORT ALIASES ONLY ***
-; Globals - Copyright (c) 2024 Elwynor Technologies
+; EzSoft Globals - Copyright (c) 2026 Elwynor Technologies
 EXPORTS
-	_init__elwglob=init__elwglob	@1
+	_init__ezeglobs=init__ezeglobs	@1

@@ -273,22 +273,22 @@
 
         FILES IN THIS MODULE:
         ---------------------
-        ELWGSUS.VIR     Virgin database file of suspended users who are
+        EZEGSUS.VIR     Virgin database file of suspended users who are
                         set for automatic unsuspend
-        ELWGSUS.DAT     Data file of suspended users who are set for
+        EZEGSUS.DAT     Data file of suspended users who are set for
                         automatic unsuspend
-        ELWGLOBS.DOC    Listing of all global commands and their use
-        ELWGLOBS.MDF    Module definition file
-        ELWGLOBS.MSG    CNF options in text file form
-        ELWGLOBS.DLL    The module itself as run by BBS
-        ELWGLOBS.RLN    This file! Information about module
-        ELWGCHAT.VIR    Virgin database file of global chat channel
+        EZEGLOBS.DOC    Listing of all global commands and their use
+        EZEGLOBS.MDF    Module definition file
+        EZEGLOBS.MSG    CNF options in text file form
+        EZEGLOBS.DLL    The module itself as run by BBS
+        EZEGLOBS.RLN    This file! Information about module
+        EZEGCHAT.VIR    Virgin database file of global chat channel
                         topics
-        ELWGCHAT.DAT    Data file of global chat channel topics
-        ELWGRAM.VIR     Virgin database file of telegrams
-        ELWGRAM.DAT     Data file of telegrams
-        ELWUSER.VIR     Virgin database of each user's global information
-        ELWUSER.DAT     Data file of each user's global information
+        EZEGCHAT.DAT    Data file of global chat channel topics
+        EZEGRAM.VIR     Virgin database file of telegrams
+        EZEGRAM.DAT     Data file of telegrams
+        EZEUSER.VIR     Virgin database of each user's global information
+        EZEUSER.DAT     Data file of each user's global information
         FILE_ID.DIZ     Description of module for library keyword listing
         REGISTER.ME     Information for obtaining an activation code
 
@@ -451,7 +451,7 @@
 
         This list of files included with this upgrade is unchanged,
         except that all of the actual Globals file (those that are
-        named ELW*.*) have been zipped into the file ELWGLOBS.ZIP,
+        named EZE*.*) have been zipped into the file EZEGLOBS.ZIP,
         and the INSTALL program has been included to install the
         module for you. DISK1.DID has been included and tells the
         INSTALL program how to install the module. Because we have
@@ -643,8 +643,8 @@
         the number of messages and make editing them easier. Many
         redundant messages were eliminated altogether.
 
-        The file ELWUSER.VIR, which also becomes ELWUSER.DAT, has
-        been renamed to ELWGUSER.VIR, which will become ELWGUSER.DAT.
+        The file EZEUSER.VIR, which also becomes EZEUSER.DAT, has
+        been renamed to EZEGUSER.VIR, which will become EZEGUSER.DAT.
         This was done to assist current users in installing the new
         version. If you have a previous version you will have to
         completely uninstall the earlier version in order to upgrade
@@ -659,32 +659,32 @@
         the .ZIP file, but are created when the INSTALL program is
         run.)
         
-        ELWGLOB.ZIP     Is ZIPPED inside the main file, EZEGLOBS.ZIP.
+        EZEGLOB.ZIP     Is ZIPPED inside the main file, EZEGLOBS.ZIP.
                         Contains all the files below for installation
                         by the INSTALL program.
-        ELWGSUS.VIR     Virgin database file of suspended users who are
+        EZEGSUS.VIR     Virgin database file of suspended users who are
                         set for automatic unsuspend.
-        ELWGSUS.DAT     Data file of suspended users who are set for
+        EZEGSUS.DAT     Data file of suspended users who are set for
                         automatic unsuspend (created by INSTALL).
-        ELWGLOBS.DOC    Listing of all global commands and their use
-        ELWGLOBS.MDF    Module definition file; details about module
+        EZEGLOBS.DOC    Listing of all global commands and their use
+        EZEGLOBS.MDF    Module definition file; details about module
                         for use by MAJORBBS.EXE.
         GLOB.TXT        Ordering information for module.
-        ELWGLOBS.MSG    CNF options in text file form.
-        ELWGLOBS.DLL    The module itself as run by BBS.
-        ELWGLOBS.RLN    This file! Information about module.
-        ELWGCHAT.VIR    Virgin database file of global chat channel
+        EZEGLOBS.MSG    CNF options in text file form.
+        EZEGLOBS.DLL    The module itself as run by BBS.
+        EZEGLOBS.RLN    This file! Information about module.
+        EZEGCHAT.VIR    Virgin database file of global chat channel
                         topics.
-        ELWGCHAT.DAT    Data file of global chat channel topics (created
+        EZEGCHAT.DAT    Data file of global chat channel topics (created
                         by INSTALL).
-        ELWGRAM.VIR     Virgin database file of telegrams.
-        ELWGRAM.DAT     Data file of telegrams (created by INSTALL).
+        EZEGRAM.VIR     Virgin database file of telegrams.
+        EZEGRAM.DAT     Data file of telegrams (created by INSTALL).
         FILE_ID.DIZ     Description of module for library keyword listing.
-        ELWGUSER.VIR    Virgin database of each user's global information.
-        ELWGUSER.DAT    Data file of each user's global information
+        EZEGUSER.VIR    Virgin database of each user's global information.
+        EZEGUSER.DAT    Data file of each user's global information
                         (created by INSTALL).
-        ELWGNOT.VIR     Virgin database of each user's negative keys.
-        ELWGNOT.DAT     Data file of each user's negative keys (created by
+        EZEGNOT.VIR     Virgin database of each user's negative keys.
+        EZEGNOT.DAT     Data file of each user's negative keys (created by
                         INSTALL).
         INSTALL.EXE     The installation program.
         DISK1.DID       Information about the files for INSTALL to use.
@@ -785,30 +785,30 @@
         the .ZIP file, but are created when the INSTALL program is
         run.)
         
-        GLOB.ZIP        Is ZIPPED inside the main file, ELWGLOBS.ZIP.
+        GLOB.ZIP        Is ZIPPED inside the main file, EZEGLOBS.ZIP.
                         Contains all the files below for installation
                         by the INSTALL program.
-        ELWGSUS.VIR     Virgin database file of suspended users who are
+        EZEGSUS.VIR     Virgin database file of suspended users who are
                         set for automatic unsuspend.
-        ELWGSUS.DAT     Data file of suspended users who are set for
+        EZEGSUS.DAT     Data file of suspended users who are set for
                         automatic unsuspend (created by INSTALL).
-        ELWGLOBS.DOC    Listing of all global commands and their use
-        ELWGLOBS.MDF    Module definition file; details about module
+        EZEGLOBS.DOC    Listing of all global commands and their use
+        EZEGLOBS.MDF    Module definition file; details about module
                         for use by MAJORBBS.EXE.
-        ELWGLOBS.MSG    CNF options in text file form.
-        ELWGLOBS.DLL    The module itself as run by BBS.
-        ELWGLOBS.RLN    This file! Information about module.
-        ELWGCHAT.VIR    Virgin database file of global chat channel
+        EZEGLOBS.MSG    CNF options in text file form.
+        EZEGLOBS.DLL    The module itself as run by BBS.
+        EZEGLOBS.RLN    This file! Information about module.
+        EZEGCHAT.VIR    Virgin database file of global chat channel
                         topics.
-        ELWGCHAT.DAT    Data file of global chat channel topics (created
+        EZEGCHAT.DAT    Data file of global chat channel topics (created
                         by INSTALL).
-        ELWGRAM.VIR     Virgin database file of telegrams.
-        ELWGRAM.DAT     Data file of telegrams (created by INSTALL).
-        ELWGUSER.VIR    Virgin database of each user's global information.
-        ELWGUSER.DAT    Data file of each user's global information
+        EZEGRAM.VIR     Virgin database file of telegrams.
+        EZEGRAM.DAT     Data file of telegrams (created by INSTALL).
+        EZEGUSER.VIR    Virgin database of each user's global information.
+        EZEGUSER.DAT    Data file of each user's global information
                         (created by INSTALL).
-        ELWGNOT.VIR     Virgin database of each user's negative keys.
-        ELWGNOT.DAT     Data file of each user's negative keys (created by
+        EZEGNOT.VIR     Virgin database of each user's negative keys.
+        EZEGNOT.DAT     Data file of each user's negative keys (created by
                         INSTALL).
         INSTALL.EXE     The installation program.
         DISK1.DID       Information about the files for INSTALL to use.
@@ -879,4 +879,12 @@
         the need to register the module.
         
         Versions 3.42 and 3.43 fixed age-display bugs.
-        
+
+
+                Globals Version 3.44 Release Notes
+                ----------------------------------
+        The module is back under its original name, EZEGLOBS, with the
+        original data file names. A bug in the Who's Online command, where
+        the user list broke if a user's sex was blank, has been fixed.
+        Also fixed is a global chat bug on Worldgroup 3.2 and Major BBS V10
+        that could damage memory when channel 128 or higher was in use.

@@ -1,8 +1,10 @@
-; ELWGLOB.MDF
+; EZEGLOBS.MDF
 
-Module Name: Globals
+Module Name: EzSoft Globals
 
 Developer: Elwynor Technologies
+
+Original Developer: EzSoft
 
 UNCONDITIONAL
 INTERNAL
@@ -10,12 +12,12 @@ INTERNAL
 Requires:
 Replaces:
 
-Install: ELWGLOB
+Install: EZEGLOBS
 
-Online user manual: ELWGLOB.USR
+Online user manual: EZEGLOBS.USR
 
-DLLs: ELWGLOB
-MSGs: ELWGLOB
+DLLs: EZEGLOBS
+MSGs: EZEGLOBS
 
 Btrieve files:     5
 

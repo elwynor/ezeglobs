@@ -1,4 +1,4 @@
-/*  Message-number definitions derived from "ELWGLOB.MSG"  */
+/*  Message-number definitions derived from "EZEGLOBS.MSG"  */
 
 #define HLPKEY      1
 #define OFFKEY      2

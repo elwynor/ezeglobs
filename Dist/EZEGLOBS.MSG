@@ -1,5 +1,5 @@
 
-LEVEL3 {Elwynor Technologies: Globals}
+LEVEL3 {EzSoft: Globals}
 
  This defines the key users are required to have to be
  able to use the help global command.
@@ -359,7 +359,7 @@ FRNDKEY {NORMAL} S 15 Key to use Friends Notice global command
 
 PGBSYKEY {SYSOP} S 15 Key to page thru "Busy" and Editor Pester
 
-LEVEL4 {Elwynor Technologies: Globals}
+LEVEL4 {EzSoft: Globals}
 
  This string is what the user must enter to get help and
  information about the global commands.
@@ -1124,7 +1124,7 @@ BLOCK4 {} S 24 Module name 4 to block globals in
 
 BLOCK5 {} S 24 Module name 5 to block globals in
 
-LEVEL6 {Elwynor Technologies: Globals}
+LEVEL6 {EzSoft: Globals}
 
  This text is displayed to users who use the globals
  help command. It displays all the globals available.
@@ -3736,7 +3736,7 @@ NOUSRDAT {[0m
 
 EZSHLP {[0m
 [1mGlobals %s
-[36mCopyright (C) 2024 Elwynor Technologies. All rights reserved.
+[36mCopyright (C) 2021-2026 Elwynor Technologies. All rights reserved.
 Type [33m%s [36mfor help on global commands
 } T Globals log-on message
 

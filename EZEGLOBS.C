@@ -246,9 +246,12 @@
  *                  Age display bug fix for V10 YYYYMMDD format              *
  *     3/5/2024   - 3.43                                                     *
  *                  Age display fix for > 2000 births, update WG32 too       *
+ *    11/30/2026  - 3.44                                                     *
+ *                  Renamed to EZEGLOBS; blank sex Who's Online fix          *
+ *                  Chat channel fix for channels 128 and up                 *
  *                                                                           *
  *       Copyright (C) 1994 by EzSoft. All rights reserved.                  *
- *       Copyright (C) 2004-2024 Elwynor Technologies. All rights reserved.  *
+ *       Copyright (C) 2004-2026 Elwynor Technologies. All rights reserved.  *
  *                                                                           *
  * This program is free software: you can redistribute it and/or modify      *
  * it under the terms of the GNU Affero General Public License as published  *
@@ -263,34 +266,12 @@
  * You should have received a copy of the GNU Affero General Public License  *
  * along with this program. If not, see <https://www.gnu.org/licenses/>.     *
  *                                                                           *
- * Additional Terms for Contributors:                                        *
- * 1. By contributing to this project, you agree to assign all right, title, *
- *    and interest, including all copyrights, in and to your contributions   *
- *    to Rick Hadsall and Elwynor Technologies.                              *
- * 2. You grant Rick Hadsall and Elwynor Technologies a non-exclusive,       *
- *    royalty-free, worldwide license to use, reproduce, prepare derivative  *
- *    works of, publicly display, publicly perform, sublicense, and          *
- *    distribute your contributions                                          *
- * 3. You represent that you have the legal right to make your contributions *
- *    and that the contributions do not infringe any third-party rights.     *
- * 4. Rick Hadsall and Elwynor Technologies are not obligated to incorporate *
- *    any contributions into the project.                                    *
- * 5. This project is licensed under the AGPL v3, and any derivative works   *
- *    must also be licensed under the AGPL v3.                               *
- * 6. If you create an entirely new project (a fork) based on this work, it  *
- *    must also be licensed under the AGPL v3, you assign all right, title,  *
- *    and interest, including all copyrights, in and to your contributions   *
- *    to Rick Hadsall and Elwynor Technologies, and you must include these   *
- *    additional terms in your project's LICENSE file(s).                    *
- *                                                                           *
- * By contributing to this project, you agree to these terms.                *
- *                                                                           *
  *****************************************************************************/
 
 #include "globrous.h"
 
-VOID EXPORT init__elwglob( VOID );                      /* module initialization routine */
-extern INT elwglobals( VOID );                          /* the globals */
+VOID EXPORT init__ezeglobs( VOID );                      /* module initialization routine */
+extern INT ezeglobals( VOID );                          /* the globals */
 
 HMCVFILE glomb;                                         /* globals configuration variables */
 DFAFILE *globchatdata;                                  /* global chat channel topics */
@@ -299,8 +280,8 @@ DFAFILE *telegramdata;                                  /* telegrams for users *
 DFAFILE *suspenddata;                                   /* users to unsuspend on a given date */
 DFAFILE *notkeydata;                                    /* negative keys users have */
 
-CHAR *GLO_NAME="Globals";                               /* the module name */
-CHAR *GLO_VERSION="3.43";                               /* version number */
+CHAR *GLO_NAME="EzSoft Globals";                        /* the module name */
+CHAR *GLO_VERSION="3.44";                               /* version number */
 
 INT pitch;                                              /* pitch in Hz. of beep tone */
 INT numbeeps;                                           /* number of beeps in console page */
@@ -456,7 +437,7 @@ struct module globalsmod={
 	glofin,                                              /* finish-up (sys shutdown) routine */
 	};
 
-VOID EXPORT init__elwglob( VOID )          /* the module initialization routine */
+VOID EXPORT init__ezeglobs( VOID )          /* the module initialization routine */
 	{
 	INT count;                              /* loop counter for each CHAR in code */
 	INT inittopiccnt;                       /* number of channel topics to initialize */
@@ -466,16 +447,16 @@ VOID EXPORT init__elwglob( VOID )          /* the module initialization routine 
 	INT todaysdate;                         /* date as returned by today() */
 	INT timenow;                            /* time as returned by now() */
 
-	stzcpy(globalsmod.descrp, gmdnam("ELWGLOB.MDF"),MNMSIZ);
+	stzcpy(globalsmod.descrp, gmdnam("EZEGLOBS.MDF"),MNMSIZ);
 	globstat=register_module(&globalsmod);
-	glomb=opnmsg("ELWGLOB.MCV");
+	glomb=opnmsg("EZEGLOBS.MCV");
 
-	userglobdata=dfaOpen("elwglobu.dat", sizeof(struct userdata), NULL); // ezeguser
-	globchatdata=dfaOpen("elwglobc.dat", sizeof(struct topicdata), NULL); // ezegchat
-	telegramdata=dfaOpen("elwglobg.dat", sizeof(struct telegram), NULL); // ezegram
-	suspenddata=dfaOpen("elwglobs.dat", sizeof(struct autounsus), NULL); // ezegsus
-	notkeydata=dfaOpen("elwglobn.dat", sizeof(struct notkey), NULL); // ezegnot
-	globalcmd(elwglobals);
+	userglobdata=dfaOpen("ezeguser.dat", sizeof(struct userdata), NULL);
+	globchatdata=dfaOpen("ezegchat.dat", sizeof(struct topicdata), NULL);
+	telegramdata=dfaOpen("ezegram.dat", sizeof(struct telegram), NULL);
+	suspenddata=dfaOpen("ezegsus.dat", sizeof(struct autounsus), NULL);
+	notkeydata=dfaOpen("ezegnot.dat", sizeof(struct notkey), NULL);
+	globalcmd(ezeglobals);
 	hook_connect(wg_connect);
 	hook_disconnect(wg_disconnect);
 	flagarray[0].flagname=stgopt(FLAG1);
@@ -786,7 +767,7 @@ VOID EXPORT init__elwglob( VOID )          /* the module initialization routine 
 	rtkick( checkalarm, doalarm );
 	rtkick( checkfriend, dofriend );
    
-   shocst(spr("ELW Globals v%s",GLO_VERSION),"(C) Copyright 2021-2024 Elwynor Technologies - www.elwynor.com");
+   shocst(spr("EzSoft Globals v%s",GLO_VERSION),"(C) Copyright 2021-2026 Elwynor Technologies - www.elwynor.com");
 
 	}
 
@@ -795,7 +776,7 @@ GBOOL globinput( VOID )                     /* user input routine */
 	return(FALSE);
 	}
 
-INT elwglobals( VOID )                        /* the globals */
+INT ezeglobals( VOID )                        /* the globals */
 	{
 	if ( isblocked() )
 		{	/* user is in a module where globals cannot be used */

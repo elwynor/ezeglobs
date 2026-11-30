@@ -13,9 +13,12 @@
  *          8/1/2024  - 3.41                                                 *
  *          8/4/2024  - 3.42                                                 *
  *         3/5/2024   - 3.43                                                 *
+ *    11/30/2026  - 3.44                                                     *
+ *                  Renamed to EZEGLOBS; blank sex Who's Online fix          *
+ *                  Chat channel fix for channels 128 and up                 *
  *                                                                           *
  *       Copyright (C) 1994 by EzSoft. All rights reserved.                  *
- *       Copyright (C) 2004-2024 Elwynor Technologies. All rights reserved.  *
+ *       Copyright (C) 2004-2026 Elwynor Technologies. All rights reserved.  *
  *                                                                           *
  * This program is free software: you can redistribute it and/or modify      *
  * it under the terms of the GNU Affero General Public License as published  *
@@ -29,28 +32,6 @@
  *                                                                           *
  * You should have received a copy of the GNU Affero General Public License  *
  * along with this program. If not, see <https://www.gnu.org/licenses/>.     *
- *                                                                           *
- * Additional Terms for Contributors:                                        *
- * 1. By contributing to this project, you agree to assign all right, title, *
- *    and interest, including all copyrights, in and to your contributions   *
- *    to Rick Hadsall and Elwynor Technologies.                              *
- * 2. You grant Rick Hadsall and Elwynor Technologies a non-exclusive,       *
- *    royalty-free, worldwide license to use, reproduce, prepare derivative  *
- *    works of, publicly display, publicly perform, sublicense, and          *
- *    distribute your contributions                                          *
- * 3. You represent that you have the legal right to make your contributions *
- *    and that the contributions do not infringe any third-party rights.     *
- * 4. Rick Hadsall and Elwynor Technologies are not obligated to incorporate *
- *    any contributions into the project.                                    *
- * 5. This project is licensed under the AGPL v3, and any derivative works   *
- *    must also be licensed under the AGPL v3.                               *
- * 6. If you create an entirely new project (a fork) based on this work, it  *
- *    must also be licensed under the AGPL v3, you assign all right, title,  *
- *    and interest, including all copyrights, in and to your contributions   *
- *    to Rick Hadsall and Elwynor Technologies, and you must include these   *
- *    additional terms in your project's LICENSE file(s).                    *
- *                                                                           *
- * By contributing to this project, you agree to these terms.                *
  *                                                                           *
  *****************************************************************************/
 
@@ -90,7 +71,7 @@ USHORT getfdate( USHORT daysahead, USHORT datenow )      /* returns a date daysh
 			daysthismonth = daysinmonth[curmonth - 1];
 		else {
 		    daysthismonth = 30; // this is an error really.
-			shocst(spr("ELWGLOB: error curmonth %d",curmonth), "Overflow in getfdate()");
+			shocst(spr("EZEGLOBS: error curmonth %d",curmonth), "Overflow in getfdate()");
 		}
 		daysthismonth-=curday;  /* compensate for any days in first month already gone */
 		if ( daysahead > daysthismonth )
@@ -145,7 +126,7 @@ USHORT getpdate( USHORT daysbehind, USHORT datenow )      /* returns a date days
 			daysthismonth=daysinmonth[curmonth-1];
 		else {
 			daysthismonth = 30; // this is an error patch
-			shocst(spr("ELWGLOB: error curmonth %d", curmonth), "Overflow in getpdate()");
+			shocst(spr("EZEGLOBS: error curmonth %d", curmonth), "Overflow in getpdate()");
 		}
 		if ( curday != 0 )
 			{       /* deal only with part of starting month */
@@ -289,7 +270,7 @@ USHORT daysbtwn( USHORT startdate, USHORT enddate )      /* returns the number o
 			daysthismonth=daysinmonth[workmonth-1];
 		else {
 			daysthismonth = 30; // this is an error patch
-			shocst(spr("ELWGLOB: error workmonth %d", workmonth), "Overflow in daysbtwn()");
+			shocst(spr("EZEGLOBS: error workmonth %d", workmonth), "Overflow in daysbtwn()");
 		}
 		days+=daysthismonth-workday;
 		workday=0;     /* make sure we get each day after first month */

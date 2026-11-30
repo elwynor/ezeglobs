@@ -15,15 +15,15 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <None Include="ELWGLOB_EXP.DEF">
+    <None Include="EZEGLOBS_EXP.DEF">
       <Filter>Source Files</Filter>
     </None>
-    <None Include="ELWGLOB_LIB.DEF">
+    <None Include="EZEGLOBS_LIB.DEF">
       <Filter>Source Files</Filter>
     </None>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="ELWGLOB.H">
+    <ClInclude Include="EZEGLOBS.H">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="DATEROUS.H">
@@ -37,7 +37,7 @@
     </ClInclude>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="ELWGLOB.C">
+    <ClCompile Include="EZEGLOBS.C">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="DATEROUS.C">
