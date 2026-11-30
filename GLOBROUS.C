@@ -96,7 +96,7 @@ extern CHAR *menuname;					/* the name of the Menuing System for Who's Online */
 extern CHAR *editorname;				/* the name of the Editor module */
 extern CHAR *fileservicename;				/* the name of the File Transfer Service module */
 extern flagstruct flagarray[NUMFLAGS];                  /* check for 5 possible flags */
-extern lastcommand usercommand[MAXTERMS];               /* array of previous input */
+extern lastcommand GLOBHUGE usercommand[MAXTERMS];               /* array of previous input */
 extern INT numchatchannels;                             /* number of chat channels used on this BBS */
 extern UCHAR telestate[MAXTERMS];               	/* each user's telegram state */
 extern INT checkinterval;                               /* > 0 if check at intervals for automatic unsuspend */
@@ -114,15 +114,15 @@ extern LONG minuteson[MAXTERMS];			/* user's time on-line today in minutes, for 
 extern UCHAR usrchannel[MAXTERMS];             		/* 1 if alert to log-ons, 0 otherwise */
 extern busynotids far theids[MAXTERMS];                	/* array of users to notify */
 extern userhelp far help[HELPSIZE];                    	/* help messages and keys to access */
-extern pagedata userpage[MAXTERMS];                     /* our user's paging data */
+extern pagedata GLOBHUGE userpage[MAXTERMS];                     /* our user's paging data */
 extern teleblocks far blocked[MAXTERMS];               	/* users blocked from sending telegrams to online users */
 extern UCHAR tgmalert[MAXTERMS];			/* 1 = tell user when no longer "Busy" he has a telegram */
-extern struct topicdata topics[MAXCHATCHAN];      	/* array of chat channel topics */
+extern struct topicdata GLOBHUGE topics[MAXCHATCHAN];      	/* array of chat channel topics */
 extern USHORT globalchatchannel[MAXTERMS];                	/* each user's channel is in globalchatchannel[usrnum] */
 extern UCHAR chatecho[MAXTERMS];               		/* 1 = echo global chat output to user, 0 = don't */
 extern UCHAR duplex[MAXTERMS];	               		/* 1 = full duplex mode on (echo), 0 = half duplex mode on */
 extern UCHAR notifytelegrams[MAXTERMS];        		/* 1 = notify user of telegrams received, 0 = don't */
-extern struct telegram teletouser[MAXTERMS];            /* storage for telegram to user data */
+extern struct telegram GLOBHUGE teletouser[MAXTERMS];            /* storage for telegram to user data */
 extern UCHAR bugem[MAXTERMS];				/* 1 if pester users in the Editor, otherwise 0 */
 extern UCHAR channotice[MAXTERMS];			/* 1 if notify user of others joining/leaving chat channel, 0 if not */
 extern UCHAR showages[MAXTERMS];			/* 1 if show user's age in Who's Online display, 0 if not */
@@ -133,7 +133,7 @@ extern USHORT alarmtimes[MAXTERMS][2];			/* dates and times at which to alert on
 extern INT topchginaudit;                               /* 1 if display chat channel topic changes in audit trail, otherwise 0 */
 extern INT dobeeps;					/* 1 if "beep" users at certain prompts, otherwise 0 */
 extern LONG minimumtransfer;                            /* minimum amount of credits that user must transfer */
-extern usermacros themacros[MAXTERMS];                  /* storage for each user's macros */
+extern usermacros GLOBHUGE themacros[MAXTERMS];                  /* storage for each user's macros */
 extern poll_data poll[MAXTERMS];			/* each user's polling saved data */
 extern LONG maxpostcreds;                               /* maximum allowed credit post for non-Sysops */
 extern CHAR *logonstr;                                  /* string to edit log-on message */
@@ -2805,6 +2805,7 @@ VOID handle_telegrams( VOID )				/* handle user's reading of telegrams */
 		}
 	}
 
+#ifndef __MSDOS__                       /* WG2 DOS supplies its own setkey() */
 VOID setkey( CHAR *lock )                           	/* turn cur user's bit on for this key  */
 	{	/* lock is the key name */
 	int bit;	/* which bit in usrptr->keys[] to set */
@@ -2812,6 +2813,7 @@ VOID setkey( CHAR *lock )                           	/* turn cur user's bit on f
 	bit=lockbit(lock,1);
 	usrptr->keys[bit>>4]|=(1<<(bit&15));
 	}
+#endif
 
 extern VOID tele_blocks( VOID )				/* set and remove telegram blocks */
 	{

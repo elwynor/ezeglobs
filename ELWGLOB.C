@@ -333,7 +333,7 @@ CHAR *editorname;                                       /* the name of the Edito
 CHAR *fileservicename;                                  /* the name of the File Transfer Service module */
 INT doglobals;                                          /* 1 if do globals, 0 if not */
 flagstruct flagarray[NUMFLAGS];                         /* check for 5 possible flags */
-lastcommand usercommand[MAXTERMS];                      /* array of previous input */
+lastcommand GLOBHUGE usercommand[MAXTERMS];                      /* array of previous input */
 INT numchatchannels;                                    /* number of chat channels used on this BBS */
 UCHAR telestate[MAXTERMS];                              /* each user's telegram state */
 INT checkinterval;                                      /* > 0 if check at intervals for automatic unsuspend */
@@ -365,15 +365,15 @@ LONG minuteson[MAXTERMS];                               /* user's time on-line t
 UCHAR usrchannel[MAXTERMS];                             /* 1 if alert to log-ons, 0 otherwise */
 busynotids far theids[MAXTERMS];                        /* array of users to "Busy" notify */
 userhelp far help[HELPSIZE];                            /* help messages and keys to access */
-pagedata userpage[MAXTERMS];                            /* our user's paging data */
+pagedata GLOBHUGE userpage[MAXTERMS];                            /* our user's paging data */
 teleblocks far blocked[MAXTERMS];                       /* users blocked from sending telegrams to online users */
 UCHAR tgmalert[MAXTERMS];                               /* 1 = tell user when no longer "Busy" he has a telegram */
-struct topicdata topics[MAXCHATCHAN];                   /* array of chat channel topics */
+struct topicdata GLOBHUGE topics[MAXCHATCHAN];                   /* array of chat channel topics */
 USHORT globalchatchannel[MAXTERMS];                     /* each user's channel is in globalchatchannel[usrnum] */
 UCHAR chatecho[MAXTERMS];                               /* 1 = echo global chat output to user, 0 = don't */
 UCHAR duplex[MAXTERMS];                                 /* 1 = full duplex mode on (echo), 0 = half duplex mode on */
 UCHAR notifytelegrams[MAXTERMS];                        /* 1 = notify user of telegrams received, 0 = don't */
-struct telegram teletouser[MAXTERMS];                   /* storage for telegram to user data */
+struct telegram GLOBHUGE teletouser[MAXTERMS];                   /* storage for telegram to user data */
 UCHAR bugem[MAXTERMS];                                  /* 1 if pester users in the Editor, otherwise 0 */
 UCHAR channotice[MAXTERMS];                             /* 1 if notify user of others joining/leaving chat channel, 0 if not */
 UCHAR showages[MAXTERMS];                               /* 1 if show user's age in Who's Online display, 0 if not */
@@ -384,7 +384,7 @@ USHORT alarmtimes[MAXTERMS][2];                         /* dates and times at wh
 INT topchginaudit;                                      /* 1 if display chat channel topic changes in audit trail, otherwise 0 */
 INT dobeeps;                                            /* 1 if "beep" users at certain prompts, otherwise 0 */
 LONG minimumtransfer;                                   /* minimum amount of credits that user must transfer */
-usermacros themacros[MAXTERMS];                         /* storage for each user's macros */
+usermacros GLOBHUGE themacros[MAXTERMS];                         /* storage for each user's macros */
 poll_data poll[MAXTERMS];                               /* each user's polling saved data */
 LONG maxpostcreds;                                      /* maximum allowed credit post for non-Sysops */
 CHAR *logonstr;                                         /* string to edit log-on message */

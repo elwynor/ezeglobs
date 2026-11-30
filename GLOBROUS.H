@@ -55,6 +55,13 @@
  *****************************************************************************/
 
 #include "elwglob.h"
+
+#ifdef __MSDOS__                        /* arrays over 64K need "huge" in 16-bit   */
+#define GLOBHUGE huge                   /* code, as in EzSoft's original DOS source  */
+#define findkey fndkey                  /* WG2 DOS name for this API                 */
+#else
+#define GLOBHUGE
+#endif
 #include "gcomm.h"
 #include "majorbbs.h"
 #include <limits.h>
@@ -321,6 +328,9 @@ extern INT friendlonsee( INT othusernum );     		/* returns 1 if user othusernum
 extern INT friendloffsee( INT othusernum );    		/* returns 1 if user othusernum can "see" user othusn, 0 if not */
 extern INT sendtobusy( struct usracc *uaptr );		/* returns 1 if uptr can be paged thru "Busy", 0 if not */
 extern VOID handle_telegrams( VOID );			/* handle user's reading of telegrams */
+#ifdef __MSDOS__
+INT fndkey(const CHAR *lock, CHAR *keylist, GBOOL remove);
+#endif
 extern VOID setkey( CHAR *lock );                       /* turn cur user's bit on for this key  */
 extern VOID tele_blocks( VOID );			/* set and remove telegram blocks */
 extern VOID do_alarm( VOID );				/* user wishes to set or remove an alarm */
